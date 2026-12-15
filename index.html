@@ -138,26 +138,41 @@
   </div>
 </section>
 
-<!-- ===== MAPA DE LINHAS ===== -->
+<!-- ===== MAPA DE LINHAS: METRÔ ===== -->
 <section class="linhas" id="linhas">
   <div class="wrap">
     <div class="linhas-cab">
-      <div>
-        <h2 class="tit risco">Mapa de linhas de crédito</h2>
-        <p class="sub">As principais linhas com que trabalhamos. Toque em uma para entender para que ela serve e quem pode pedir.</p>
-      </div>
-      <div class="filtros" role="group" aria-label="Filtrar linhas por perfil">
-        <button class="filtro ativo" data-filtro="todas" aria-pressed="true">Todas</button>
-        <button class="filtro" data-filtro="empresa" aria-pressed="false">Empresas</button>
-        <button class="filtro" data-filtro="rural" aria-pressed="false">Rural</button>
-        <button class="filtro" data-filtro="imobiliario" aria-pressed="false">Imobiliário</button>
-        <button class="filtro" data-filtro="ambiental" aria-pressed="false">Ambiental</button>
-      </div>
+      <h2 class="tit risco">O mapa das linhas de crédito</h2>
+      <p class="sub">Toda linha sai da mesma estação: a Carta Consulta. Toque em uma linha para ver o trajeto, ou em uma estação para ver quais linhas levam até a sua necessidade.</p>
     </div>
-    <ul class="mapa" id="mapa"></ul>
+  </div>
+  <div class="metro-wrap">
+    <svg class="metro" id="metro" viewBox="0 0 1200 640" role="img" aria-label="Mapa de linhas de crédito em formato de metrô">
+      <defs>
+        <pattern id="grade" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(221,179,106,.06)"/></pattern>
+        <filter id="brilho" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="1200" height="640" fill="url(#grade)"/>
+      <g id="metroRotas"></g>
+      <g id="metroEstacoes"></g>
+      <g class="hub" id="metroHub" tabindex="0" role="button" aria-label="Carta Consulta: estação central">
+        <rect x="490" y="290" width="220" height="80" rx="40"/>
+        <text x="600" y="326" class="hub-t">Carta Consulta</text>
+        <text x="600" y="350" class="hub-s">todas as linhas partem daqui</text>
+      </g>
+      <circle id="trem" r="8" cx="-20" cy="-20" filter="url(#brilho)"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="legenda" id="legenda" role="list"></div>
+    <div class="painel" id="painel" aria-live="polite">
+      <div class="painel-vazio" id="painelVazio">
+        <p>Escolha uma linha acima ou toque em uma estação do mapa.</p>
+      </div>
+      <div class="painel-cheio" id="painelCheio" hidden></div>
+    </div>
     <p class="nota">Condições, taxas e prazos dependem de cada programa, do banco e da análise do seu perfil. Na conversa inicial dizemos com clareza o que se aplica ao seu caso.</p>
   </div>
-  <div class="cursor-foto" id="cursorFoto" aria-hidden="true"><img alt=""></div>
 </section>
 
 <!-- ===== PRONTIDÃO ===== -->
@@ -280,32 +295,38 @@
     <h2 class="tit risco">Dúvidas que chegam no nosso direct</h2>
     <p class="sub">Perguntas reais de quem nos acompanha. Toque para ver a resposta.</p>
     <div class="stickers" id="stickers">
-      <button class="sticker" aria-expanded="false">
-        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
-        <span class="st-q">Tenho um imóvel avaliado em 1 milhão. Quanto consigo pegar com ele?</span>
-        <span class="st-r">A lógica do crédito não começa pelo valor do imóvel. Antes, o banco analisa o objetivo do recurso, o orçamento do projeto e a sua capacidade de pagamento. O imóvel entra como garantia, não como ponto de partida.</span>
-      </button>
-      <button class="sticker" aria-expanded="false">
-        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
-        <span class="st-q">Posso usar o FCO para comprar o imóvel de que preciso para ampliar minha clínica?</span>
-        <span class="st-r">Não. O FCO não financia a compra de imóveis. Ele financia a estruturação do negócio naquele imóvel: investimentos no projeto, obras ligadas à atividade, máquinas e equipamentos.</span>
-      </button>
-      <button class="sticker" aria-expanded="false">
-        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
-        <span class="st-q">Quero montar uma padaria. Consigo dinheiro sem histórico no banco?</span>
-        <span class="st-r">Depende mais do projeto do que do seu passado bancário. Mesmo sem histórico, dá para analisar a viabilidade e estruturar um pedido consistente.</span>
-      </button>
-      <button class="sticker" aria-expanded="false">
-        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
-        <span class="st-q">O que é a Carta Consulta e por que ela importa tanto?</span>
-        <span class="st-r">É a etapa que vem antes do crédito. Esse documento decide se o seu projeto sai do papel ou trava logo na largada. Por isso a montamos com o mesmo cuidado do pedido final.</span>
-      </button>
-      <form class="sticker sticker-aberto" id="perguntaForm">
-        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
-        <label class="sr" for="perguntaTxt">Escreva sua pergunta</label>
-        <textarea id="perguntaTxt" rows="3" placeholder="Escreva sua pergunta aqui" required></textarea>
-        <button class="btn btn-mata" type="submit">Enviar minha pergunta</button>
-      </form>
+      <div class="st-col">
+        <button class="sticker" aria-expanded="false">
+          <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+          <span class="st-q">Tenho um imóvel avaliado em 1 milhão. Quanto consigo pegar com ele?</span>
+          <span class="st-r">A lógica do crédito não começa pelo valor do imóvel. Antes, o banco analisa o objetivo do recurso, o orçamento do projeto e a sua capacidade de pagamento. O imóvel entra como garantia, não como ponto de partida.</span>
+        </button>
+        <button class="sticker" aria-expanded="false">
+          <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+          <span class="st-q">Posso usar o FCO para comprar o imóvel de que preciso para ampliar minha clínica?</span>
+          <span class="st-r">Não. O FCO não financia a compra de imóveis. Ele financia a estruturação do negócio naquele imóvel: investimentos no projeto, obras ligadas à atividade, máquinas e equipamentos.</span>
+        </button>
+      </div>
+      <div class="st-col">
+        <button class="sticker" aria-expanded="false">
+          <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+          <span class="st-q">Quero montar uma padaria. Consigo dinheiro sem histórico no banco?</span>
+          <span class="st-r">Depende mais do projeto do que do seu passado bancário. Mesmo sem histórico, dá para analisar a viabilidade e estruturar um pedido consistente.</span>
+        </button>
+        <button class="sticker" aria-expanded="false">
+          <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+          <span class="st-q">O que é a Carta Consulta e por que ela importa tanto?</span>
+          <span class="st-r">É a etapa que vem antes do crédito. Esse documento decide se o seu projeto sai do papel ou trava logo na largada. Por isso a montamos com o mesmo cuidado do pedido final.</span>
+        </button>
+      </div>
+      <div class="st-col">
+        <form class="sticker sticker-aberto" id="perguntaForm">
+          <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+          <label class="sr" for="perguntaTxt">Escreva sua pergunta</label>
+          <textarea id="perguntaTxt" rows="3" placeholder="Escreva sua pergunta aqui" required></textarea>
+          <button class="btn btn-mata" type="submit">Enviar minha pergunta</button>
+        </form>
+      </div>
     </div>
   </div>
 </section>

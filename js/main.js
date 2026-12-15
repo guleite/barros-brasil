@@ -83,11 +83,6 @@ $$('#menu a, #menu button').forEach(a => a.addEventListener('click', () => {
       ctx.lineWidth = .6 + p * .6;
       ctx.beginPath(); ctx.moveTo(vx - largura, y); ctx.lineTo(vx + largura, y); ctx.stroke();
     }
-    // horizonte
-    const gh = ctx.createLinearGradient(vx - w * .7, 0, vx + w * .7, 0);
-    gh.addColorStop(0, 'rgba(221,179,106,0)'); gh.addColorStop(.5, `rgba(221,179,106,${.55 * ease})`); gh.addColorStop(1, 'rgba(221,179,106,0)');
-    ctx.strokeStyle = gh; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(vx - w * .7 * ease, hz); ctx.lineTo(vx + w * .7 * ease, hz); ctx.stroke();
   };
   requestAnimationFrame(desenha);
 })();
@@ -156,95 +151,179 @@ $$('.faixa').forEach(f => {
   pgs[0].classList.add('ativa');
 })();
 
-/* ---------------- Mapa de linhas ---------------- */
+/* ---------------- Mapa de linhas: metrô ---------------- */
+const ESTACOES = {
+  giro:     { nome: ['Capital de giro'], x: 980, y1: 140, y2: 172, lx: 980, ly: 118, a: 'middle' },
+  dividas:  { nome: ['Renegociar', 'dívidas'], x: 1020, y1: 324, y2: 360, lx: 1046, ly: 337, a: 'start' },
+  imovel:   { nome: ['Imóvel como garantia'], x: 930, y: 466, lx: 930, ly: 504, a: 'middle' },
+  obras:    { nome: ['Obras e ampliação'], x: 230, y1: 132, y2: 164, lx: 230, ly: 112, a: 'middle' },
+  maquinas: { nome: ['Máquinas e', 'equipamentos'], x: 140, y1: 318, y2: 358, lx: 116, ly: 333, a: 'end' },
+  custeio:  { nome: ['Custeio da safra'], x: 240, y: 498, lx: 240, ly: 536, a: 'middle' },
+  solar:    { nome: ['Energia solar'], x: 600, y: 100, lx: 600, ly: 76, a: 'middle' },
+  ambiental:{ nome: ['Regularização ambiental'], x: 600, y: 560, lx: 600, ly: 600, a: 'middle' }
+};
 const LINHAS = [
-  { id: 'FCO Empresarial', perfis: ['empresa'], tag: 'Empresas no Centro-Oeste', img: 'fco-empresarial',
+  { id: 'FCO Empresarial', cor: '#DDB36A', d: 'M600 314 H420 L260 154 H200 L140 214 V330', est: ['obras', 'maquinas'], perfis: ['empresa'], img: 'fco-empresarial',
     para: 'Investimento para empresas instaladas no Centro-Oeste, com recursos do fundo constitucional da região.',
     serve: ['Obras e reformas ligadas à atividade', 'Máquinas e equipamentos', 'Capital de giro associado ao investimento'],
     quem: ['Empresas de todos os portes em GO, MT, MS e DF', 'Projetos com viabilidade demonstrada'] },
-  { id: 'FCO Rural', perfis: ['rural'], tag: 'Produtores rurais', img: 'fco-rural',
-    para: 'Crédito do fundo constitucional para investir e custear a produção no campo.',
-    serve: ['Custeio e investimento na produção', 'Máquinas, implementos e benfeitorias', 'Energia solar e irrigação'],
-    quem: ['Produtores e cooperativas do Centro-Oeste', 'Propriedades com a situação ambiental em dia'] },
-  { id: 'Pronampe', perfis: ['empresa'], tag: 'Micro e pequenas empresas', img: 'pronampe',
-    para: 'Programa do governo para micro e pequenas empresas, com mais prazo e juros menores.',
-    serve: ['Capital de giro', 'Investimentos no negócio', 'Fôlego para atravessar a sazonalidade'],
-    quem: ['Microempresas e empresas de pequeno porte', 'Negócios com faturamento comprovado'] },
-  { id: 'ProCred 360', perfis: ['empresa'], tag: 'MEI e microempresas', img: 'procred',
-    para: 'Linha voltada a microempreendedores com faturamento anual de até R$ 360 mil.',
-    serve: ['Capital de giro', 'Pequenos investimentos', 'Organização do caixa'],
-    quem: ['Microempreendedores individuais', 'Microempresas com faturamento de até R$ 360 mil por ano'] },
-  { id: 'Desenrola Empresas', perfis: ['empresa'], tag: 'Renegociação de dívidas', img: 'desenrola',
-    para: 'Renegociação de dívidas de pequenos negócios para recuperar o fôlego do caixa.',
-    serve: ['Renegociar dívidas em atraso', 'Reorganizar o fluxo de caixa', 'Voltar a ter acesso ao crédito'],
-    quem: ['Pequenos negócios com dívidas bancárias', 'Empresas que querem regularizar o cadastro'] },
-  { id: 'Crédito com garantia de imóvel', perfis: ['imobiliario', 'empresa'], tag: 'Setor imobiliário', img: 'garantia-imovel',
-    para: 'O imóvel entra como garantia e abre acesso a prazos maiores e taxas menores.',
-    serve: ['Capital para o negócio', 'Troca de dívidas caras por uma mais barata', 'Novos projetos e investimentos'],
-    quem: ['Proprietários de imóveis residenciais ou comerciais', 'Empresas e pessoas com objetivo definido'] },
-  { id: 'Obras e empreendimentos', perfis: ['imobiliario'], tag: 'Setor imobiliário', img: 'empreendimento',
+  { id: 'Obras e empreendimentos', cor: '#B9A3DB', d: 'M600 302 H432 L272 142 H230', est: ['obras'], perfis: ['imobiliario'], img: 'empreendimento',
     para: 'Estruturação do financiamento de obras, galpões e empreendimentos.',
     serve: ['Construção e ampliação', 'Galpões e estruturas da atividade', 'Empreendimentos com fluxo de vendas'],
     quem: ['Construtoras e incorporadoras', 'Empresas que precisam ampliar a estrutura'] },
-  { id: 'Energia fotovoltaica', perfis: ['empresa', 'rural'], tag: 'Empresas e propriedades rurais', img: 'solar',
+  { id: 'FCO Rural', cor: '#8FC29A', d: 'M600 338 H420 L260 498 H200 L140 438 V346', est: ['custeio', 'maquinas'], perfis: ['rural'], img: 'fco-rural',
+    para: 'Crédito do fundo constitucional para investir e custear a produção no campo.',
+    serve: ['Custeio e investimento na produção', 'Máquinas, implementos e benfeitorias', 'Energia solar e irrigação'],
+    quem: ['Produtores e cooperativas do Centro-Oeste', 'Propriedades com a situação ambiental em dia'] },
+  { id: 'Pronampe', cor: '#E58A4E', d: 'M600 310 H800 L960 150 H980', est: ['giro'], perfis: ['empresa'], img: 'pronampe',
+    para: 'Programa do governo para micro e pequenas empresas, com mais prazo e juros menores.',
+    serve: ['Capital de giro', 'Investimentos no negócio', 'Fôlego para atravessar a sazonalidade'],
+    quem: ['Microempresas e empresas de pequeno porte', 'Negócios com faturamento comprovado'] },
+  { id: 'ProCred 360', cor: '#F2E3B6', d: 'M600 322 H812 L972 162 H980', est: ['giro'], perfis: ['empresa'], img: 'procred',
+    para: 'Linha voltada a microempreendedores com faturamento anual de até R$ 360 mil.',
+    serve: ['Capital de giro', 'Pequenos investimentos', 'Organização do caixa'],
+    quem: ['Microempreendedores individuais', 'Microempresas com faturamento de até R$ 360 mil por ano'] },
+  { id: 'Desenrola Empresas', cor: '#E07A7A', d: 'M600 334 H1020', est: ['dividas'], perfis: ['empresa'], img: 'desenrola',
+    para: 'Renegociação de dívidas de pequenos negócios para recuperar o fôlego do caixa.',
+    serve: ['Renegociar dívidas em atraso', 'Reorganizar o fluxo de caixa', 'Voltar a ter acesso ao crédito'],
+    quem: ['Pequenos negócios com dívidas bancárias', 'Empresas que querem regularizar o cadastro'] },
+  { id: 'Crédito com garantia de imóvel', cor: '#86B8D9', d: 'M600 346 H780 L900 466 H970 L1020 416 V350', est: ['imovel', 'dividas'], perfis: ['imobiliario', 'empresa'], img: 'garantia-imovel',
+    para: 'O imóvel entra como garantia e abre acesso a prazos maiores e taxas menores.',
+    serve: ['Capital para o negócio', 'Troca de dívidas caras por uma mais barata', 'Novos projetos e investimentos'],
+    quem: ['Proprietários de imóveis residenciais ou comerciais', 'Empresas e pessoas com objetivo definido'] },
+  { id: 'Energia fotovoltaica', cor: '#F2CF5B', d: 'M600 300 V100', est: ['solar'], perfis: ['empresa', 'rural'], img: 'solar',
     para: 'Financie a usina solar e pague com a economia na conta de energia.',
     serve: ['Usinas solares em empresas', 'Energia para irrigação e galpões rurais', 'Redução do custo fixo de energia'],
     quem: ['Empresas com conta de energia alta', 'Produtores rurais e agroindústrias'] },
-  { id: 'Licenciamento ambiental', perfis: ['ambiental', 'rural', 'empresa', 'imobiliario'], tag: 'Serviço', img: 'ambiental',
+  { id: 'Licenciamento ambiental', cor: '#5FB38A', tracejada: true, d: 'M600 360 V560', est: ['ambiental'], perfis: ['ambiental', 'rural', 'empresa', 'imobiliario'], img: 'ambiental',
     para: 'Exigência para liberar o recurso. Conduzimos junto com o crédito, desde o começo.',
     serve: ['Diagnóstico da atividade', 'Pedido e acompanhamento da licença', 'Atendimento às condicionantes'],
-    quem: ['Empresas e propriedades que vão financiar', 'Quem precisa regularizar a atividade'] },
-  { id: 'Carta Consulta e viabilidade', perfis: ['empresa', 'rural', 'imobiliario'], tag: 'Serviço', img: 'carta-consulta',
-    para: 'A etapa que vem antes do crédito e decide se o projeto sai do papel.',
-    serve: ['Análise prévia de viabilidade', 'Carta Consulta e projeto', 'Organização dos documentos'],
-    quem: ['Todo projeto que vai ao banco', 'Quem levou um não e quer entender o porquê'] }
+    quem: ['Empresas e propriedades que vão financiar', 'Quem precisa regularizar a atividade'] }
 ];
-const mapa = $('#mapa'), cursorFoto = $('#cursorFoto'), cursorImg = $('img', cursorFoto);
-mapa.innerHTML = LINHAS.map((l, i) => `
-  <li class="linha" data-perfis="${l.perfis.join(' ')}" data-img="img/${l.img}.jpg">
-    <button class="linha-cab" aria-expanded="false" aria-controls="ld${i}">
-      <span class="linha-nome">${l.id}</span>
-      <span class="linha-para"><span class="linha-tag">${l.tag}</span>${l.para}</span>
-      <span class="linha-mais" aria-hidden="true"></span>
-    </button>
-    <div class="linha-corpo" id="ld${i}"><div>
-      <div class="linha-det">
-        <img src="img/${l.img}.jpg" alt="" loading="lazy">
-        <div><h4>Para que serve</h4><ul>${l.serve.map(s => `<li>${s}</li>`).join('')}</ul></div>
-        <div><h4>Quem pode pedir</h4><ul>${l.quem.map(s => `<li>${s}</li>`).join('')}</ul>
-          <button class="btn btn-ocre" data-abrir-form data-linha="${l.id}">Quero esta linha</button></div>
-      </div>
-    </div></div>
-  </li>`).join('');
+const NS = 'http://www.w3.org/2000/svg';
+const metro = $('#metro'), gRotas = $('#metroRotas'), gEst = $('#metroEstacoes'), trem = $('#trem');
+const legenda = $('#legenda'), painelCheio = $('#painelCheio'), painelVazio = $('#painelVazio');
+const nomeEst = k => ESTACOES[k].nome.join(' ');
 
-$$('.linha').forEach(li => {
-  const cab = $('.linha-cab', li);
-  cab.addEventListener('click', () => {
-    const abre = !li.classList.contains('aberta');
-    $$('.linha.aberta').forEach(o => { o.classList.remove('aberta'); $('.linha-cab', o).setAttribute('aria-expanded', false); });
-    li.classList.toggle('aberta', abre); cab.setAttribute('aria-expanded', abre);
-    if (abre) cursorFoto.classList.remove('on');
-  });
-  cab.addEventListener('mouseenter', () => {
-    if (mobile() || li.classList.contains('aberta')) return;
-    cursorImg.src = li.dataset.img; cursorFoto.classList.add('on');
-  });
-  cab.addEventListener('mouseleave', () => cursorFoto.classList.remove('on'));
+LINHAS.forEach((l, i) => {
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', l.d); p.setAttribute('class', 'rota' + (l.tracejada ? ' tracejada' : ''));
+  p.style.stroke = l.cor; p.dataset.i = i;
+  gRotas.appendChild(p); l.el = p;
+  // área de toque mais larga
+  const t = document.createElementNS(NS, 'path');
+  t.setAttribute('d', l.d); t.setAttribute('class', 'rota-toque'); t.dataset.i = i;
+  gRotas.appendChild(t);
 });
-addEventListener('pointermove', e => {
-  if (!cursorFoto.classList.contains('on')) return;
-  cursorFoto.style.left = e.clientX + 36 + 'px'; cursorFoto.style.top = e.clientY + 'px';
-}, { passive: true });
+Object.entries(ESTACOES).forEach(([k, e]) => {
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'estacao'); g.dataset.k = k; g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+  g.setAttribute('aria-label', 'Estação ' + nomeEst(k));
+  const forma = e.y1 !== undefined
+    ? `<rect x="${e.x - 13}" y="${e.y1 - 13}" width="26" height="${e.y2 - e.y1 + 26}" rx="13"/>`
+    : `<circle cx="${e.x}" cy="${e.y}" r="12"/>`;
+  const txt = e.nome.map((n, j) => `<tspan x="${e.lx}" dy="${j ? 20 : 0}">${n}</tspan>`).join('');
+  g.innerHTML = forma + `<text x="${e.lx}" y="${e.ly}" text-anchor="${e.a}">${txt}</text>`;
+  gEst.appendChild(g);
+});
+legenda.innerHTML = LINHAS.map((l, i) => `
+  <button class="leg" role="listitem" data-i="${i}" style="--c:${l.cor}">
+    <span class="leg-cor${l.tracejada ? ' tracejada' : ''}"></span>
+    <span class="leg-nome">${l.id}</span>
+    <span class="leg-paradas"><i>Carta Consulta</i>${l.est.map(k => `<i>${nomeEst(k)}</i>`).join('')}</span>
+  </button>`).join('');
 
-function filtrar(f) {
-  $$('.filtro').forEach(b => { const on = b.dataset.filtro === f; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
-  $$('.linha').forEach(li => {
-    const mostra = f === 'todas' || li.dataset.perfis.split(' ').includes(f);
-    li.classList.toggle('oculta', !mostra);
-    if (!mostra) li.classList.remove('aberta');
+let trilhoAnim = null;
+const correTrem = (l) => {
+  cancelAnimationFrame(trilhoAnim);
+  const len = l.el.getTotalLength(), t0 = performance.now(), dur = reduz ? 1 : 1500;
+  trem.style.fill = l.cor; trem.classList.add('on');
+  const passo = (t) => {
+    const k = clamp((t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    const pt = l.el.getPointAtLength(len * e);
+    trem.setAttribute('cx', pt.x); trem.setAttribute('cy', pt.y);
+    if (k < 1) trilhoAnim = requestAnimationFrame(passo); else trem.classList.add('chegou');
+  };
+  trem.classList.remove('chegou');
+  trilhoAnim = requestAnimationFrame(passo);
+};
+const destaca = (idxs, estK) => {
+  metro.classList.toggle('foco', !!idxs);
+  LINHAS.forEach((l, i) => l.el.classList.toggle('on', !!idxs && idxs.includes(i)));
+  $$('.leg').forEach(b => b.classList.toggle('on', !!idxs && idxs.includes(+b.dataset.i)));
+  $$('.estacao').forEach(g => {
+    const k = g.dataset.k;
+    g.classList.toggle('on', !!idxs && (k === estK || idxs.some(i => LINHAS[i].est.includes(k))));
   });
+};
+let selecao = null; // {tipo:'linha'|'grupo', idxs}
+const fichaLinha = (l) => `
+  <article class="ficha-linha" style="--c:${l.cor}">
+    <div class="fl-txt">
+      <p class="fl-trajeto"><span>Carta Consulta</span>${l.est.map(k => `<span>${nomeEst(k)}</span>`).join('')}</p>
+      <h3>${l.id}</h3>
+      <p class="fl-para">${l.para}</p>
+      <div class="fl-cols">
+        <div><h4>Para que serve</h4><ul>${l.serve.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div><h4>Quem pode pedir</h4><ul>${l.quem.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      </div>
+      <button class="btn btn-ocre btn-g" data-abrir-form data-linha="${l.id}">Quero esta linha</button>
+    </div>
+    <img src="img/${l.img}.jpg" alt="" loading="lazy">
+  </article>`;
+const mostraLinha = (i) => {
+  const l = LINHAS[i];
+  selecao = { idxs: [i] };
+  destaca([i]); correTrem(l);
+  painelVazio.hidden = true; painelCheio.hidden = false;
+  painelCheio.innerHTML = fichaLinha(l);
+  painelCheio.firstElementChild.classList.add('entra');
+};
+const mostraGrupo = (idxs, titulo, estK) => {
+  selecao = { idxs };
+  destaca(idxs, estK); cancelAnimationFrame(trilhoAnim); trem.classList.remove('on');
+  painelVazio.hidden = true; painelCheio.hidden = false;
+  painelCheio.innerHTML = `<div class="grupo entra"><p class="grupo-t">${titulo}</p><div class="grupo-l">${idxs.map(i =>
+    `<button class="grupo-b" data-i="${i}" style="--c:${LINHAS[i].cor}"><span class="leg-cor${LINHAS[i].tracejada ? ' tracejada' : ''}"></span>${LINHAS[i].id}</button>`).join('')}</div></div>`;
+};
+const mostraEstacao = (k) => {
+  const idxs = LINHAS.map((l, i) => l.est.includes(k) ? i : -1).filter(i => i >= 0);
+  mostraGrupo(idxs, `Linhas que chegam em ${nomeEst(k)}`, k);
+};
+function filtrar(perfil) {
+  const nomes = { empresa: 'empresas', rural: 'produtores rurais', imobiliario: 'o setor imobiliário' };
+  const idxs = LINHAS.map((l, i) => l.perfis.includes(perfil) ? i : -1).filter(i => i >= 0);
+  mostraGrupo(idxs, `Linhas para ${nomes[perfil] || perfil}`);
 }
-$$('.filtro').forEach(b => b.addEventListener('click', () => filtrar(b.dataset.filtro)));
+const volta = () => { if (selecao) destaca(selecao.idxs); else destaca(null); };
+
+legenda.addEventListener('click', e => { const b = e.target.closest('.leg'); if (b) { mostraLinha(+b.dataset.i); if (mobile()) $('#painel').scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'start' }); } });
+legenda.addEventListener('mouseover', e => { const b = e.target.closest('.leg'); if (b && !mobile()) destaca([+b.dataset.i]); });
+legenda.addEventListener('mouseleave', volta);
+painelCheio.addEventListener('click', e => { const b = e.target.closest('.grupo-b'); if (b) mostraLinha(+b.dataset.i); });
+gRotas.addEventListener('click', e => { const p = e.target.closest('[data-i]'); if (p) mostraLinha(+p.dataset.i); });
+gRotas.addEventListener('mouseover', e => { const p = e.target.closest('[data-i]'); if (p) destaca([+p.dataset.i]); });
+gRotas.addEventListener('mouseleave', volta);
+$$('.estacao').forEach(g => {
+  const ir = () => mostraEstacao(g.dataset.k);
+  g.addEventListener('click', ir);
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
+  g.addEventListener('mouseenter', () => { const k = g.dataset.k; destaca(LINHAS.map((l, i) => l.est.includes(k) ? i : -1).filter(i => i >= 0), k); });
+  g.addEventListener('mouseleave', volta);
+});
+const hubAcao = () => mostraGrupo(LINHAS.map((_, i) => i), 'A Carta Consulta vem antes de qualquer linha. Escolha o seu destino:');
+$('#metroHub').addEventListener('click', hubAcao);
+$('#metroHub').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hubAcao(); } });
+
+// as linhas se desenham quando o mapa aparece
+LINHAS.forEach(l => { const len = l.el.getTotalLength(); l.el.style.strokeDasharray = l.tracejada ? '' : len; if (!l.tracejada) l.el.style.strokeDashoffset = len; });
+new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return;
+  metro.classList.add('aceso');
+  LINHAS.forEach((l, i) => { l.el.style.transitionDelay = (i * 0.12) + 's'; if (!l.tracejada) l.el.style.strokeDashoffset = 0; });
+  setTimeout(() => LINHAS.forEach(l => { l.el.style.transitionDelay = ''; l.el.style.strokeDasharray = l.tracejada ? '' : 'none'; }), 2600);
+  o.disconnect();
+}, { threshold: .3 }).observe(metro);
 
 /* ---------------- Prontidão ---------------- */
 (() => {
@@ -274,12 +353,14 @@ $$('.filtro').forEach(b => b.addEventListener('click', () => filtrar(b.dataset.f
   const roda = () => {
     if (mobile()) { trilho.style.transform = ''; etapas.forEach(e => e.classList.add('chegou')); return; }
     const r = sec.getBoundingClientRect();
-    const p = clamp(-r.top / (sec.offsetHeight - innerHeight));
+    // o movimento termina em 85% da rolagem; o resto segura a etapa 5 completa na tela
+    const p = clamp(-r.top / ((sec.offsetHeight - innerHeight) * .85));
     const dist = trilho.scrollWidth - innerWidth;
     trilho.style.transform = `translate3d(${-p * dist}px,0,0)`;
-    const lim = p * dist + innerWidth * .5;
-    fillL.style.transform = `scaleX(${clamp(lim / trilho.scrollWidth)})`;
-    etapas.forEach(e => e.classList.toggle('chegou', e.offsetLeft < lim));
+    // ponto de chegada: começa no meio da tela e vai até o fim do trilho
+    const lim = p * dist + innerWidth * (.5 + .5 * p);
+    fillL.style.transform = `scaleX(${p >= 1 ? 1 : clamp(lim / trilho.scrollWidth)})`;
+    etapas.forEach(e => e.classList.toggle('chegou', p >= 1 || e.offsetLeft + 36 < lim));
   };
   addEventListener('scroll', roda, { passive: true }); addEventListener('resize', roda); roda();
 })();
