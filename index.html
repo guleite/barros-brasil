@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barros Brasil | Consultoria em financiamento empresarial, rural e imobiliário</title>
+<meta name="description" content="Há mais de uma década a Barros Brasil prepara empresários, produtores rurais e o setor imobiliário para chegar ao banco com o projeto pronto: FCO, Pronampe, ProCred 360, crédito rural, energia solar e licenciamento ambiental.">
+<meta name="theme-color" content="#0A3A20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%230A3A20'/%3E%3Cg fill='none' stroke='%23DDB36A' stroke-width='4'%3E%3Cpath d='M26 22v56M26 50h52M26 78h8c14 0 22-12 22-28M62 22v56'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;500;600;700&family=Red+Hat+Text:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bb" viewBox="0 0 100 80"><g fill="none" stroke="currentColor" stroke-width="3.4"><path d="M14 4v72"/><path d="M14 40h84"/><path d="M14 74.3h10c17 0 28-14 28-34.3"/><path d="M66 4v72"/></g></symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.32-1.96 1.37-.5.05-.97.23-3.27-.68-2.77-1.09-4.53-3.92-4.67-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.48.24.56.8 1.93.87 2.07.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===== TOPO ===== -->
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a href="#inicio" class="marca" aria-label="Barros Brasil, início">
+      <svg class="marca-bb"><use href="#bb"/></svg>
+      <span class="marca-nome">Barros Brasil</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#linhas">Linhas de crédito</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a href="#ambiental">Ambiental</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#sobre">Quem somos</a>
+      <button class="btn btn-ocre menu-cta" data-abrir-form>Falar no WhatsApp</button>
+    </nav>
+    <button class="btn btn-ocre topo-cta" data-abrir-form>
+      <svg class="ico"><use href="#zap"/></svg> Falar no WhatsApp
+    </button>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ===== HERO: campo de fileiras ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-foto" aria-hidden="true"><img src="img/lavoura.jpg" alt=""></div>
+  <canvas class="hero-campo" id="campo" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="hero-txt">
+      <p class="hero-sobre">Consultoria em financiamento há mais de uma década</p>
+      <h1 class="hero-tit">
+        <span class="l1"><span>O banco não financia ideia.</span></span>
+        <span class="l2"><span>Financia capacidade.</span></span>
+      </h1>
+      <p class="hero-lead">Preparamos empresários, produtores rurais e o setor imobiliário para chegar ao banco com o projeto pronto para ser aprovado. E seguimos ao seu lado até o recurso ser liberado.</p>
+      <div class="hero-acoes">
+        <button class="btn btn-ocre btn-g" data-abrir-form>Montar minha Carta Consulta</button>
+        <a class="btn btn-linha btn-g" href="#linhas">Conhecer as linhas</a>
+      </div>
+    </div>
+
+    <aside class="ficha" aria-label="Exemplo de acompanhamento de projeto">
+      <p class="ficha-rot">Exemplo de acompanhamento</p>
+      <p class="ficha-proj" id="fichaProj">Ampliação de padaria</p>
+      <p class="ficha-linha" id="fichaLinha">Pronampe</p>
+      <ol class="ficha-etapas" id="fichaEtapas">
+        <li>Necessidade</li><li>Viabilidade</li><li>Documentação</li><li>Banco</li><li>Liberação</li>
+      </ol>
+      <p class="ficha-status"><span class="pulso"></span><span id="fichaStatus">Análise de viabilidade</span></p>
+    </aside>
+  </div>
+  <a href="#perfis" class="hero-desce" aria-label="Rolar para baixo"><span></span></a>
+</section>
+
+<!-- ===== LETREIRO ===== -->
+<div class="letreiro" aria-label="Linhas e serviços">
+  <div class="letreiro-trilho">
+    <span>FCO Empresarial</span><svg><use href="#bb"/></svg><span>FCO Rural</span><svg><use href="#bb"/></svg><span>Pronampe</span><svg><use href="#bb"/></svg><span>ProCred 360</span><svg><use href="#bb"/></svg><span>Desenrola Empresas</span><svg><use href="#bb"/></svg><span>Crédito com garantia de imóvel</span><svg><use href="#bb"/></svg><span>Energia fotovoltaica</span><svg><use href="#bb"/></svg><span>Licenciamento ambiental</span><svg><use href="#bb"/></svg><span>Carta Consulta</span><svg><use href="#bb"/></svg>
+    <span aria-hidden="true">FCO Empresarial</span><svg aria-hidden="true"><use href="#bb"/></svg><span aria-hidden="true">FCO Rural</span><svg aria-hidden="true"><use href="#bb"/></svg><span aria-hidden="true">Pronampe</span><svg aria-hidden="true"><use href="#bb"/></svg><span aria-hidden="true">ProCred 360</span><svg aria-hidden="true"><use href="#bb"/></svg><span aria-hidden="true">Desenrola Empresas</span><svg aria-hidden="true"><use href="#bb"/></svg><span aria-hidden="true">Crédito com garantia de imóvel</span><svg aria-hidden="true"><use href="#bb"/></svg><span aria-hidden="true">Energia fotovoltaica</span><svg aria-hidden="true"><use href="#bb"/></svg><span aria-hidden="true">Licenciamento ambiental</span><svg aria-hidden="true"><use href="#bb"/></svg><span aria-hidden="true">Carta Consulta</span><svg aria-hidden="true"><use href="#bb"/></svg>
+  </div>
+</div>
+
+<!-- ===== PERFIS: faixas que se abrem ===== -->
+<section class="perfis" id="perfis">
+  <div class="wrap">
+    <h2 class="tit risco">Três mundos, um mesmo cuidado</h2>
+    <p class="sub">Cada setor fala com o banco de um jeito. Escolha o seu e veja as linhas que fazem sentido para você.</p>
+  </div>
+  <div class="faixas">
+    <button class="faixa ativa" data-perfil="empresa">
+      <img src="img/fco-empresarial.jpg" alt="" loading="lazy">
+      <span class="faixa-nome">Empresários</span>
+      <span class="faixa-txt">Capital de giro, ampliação, obras, máquinas e renegociação de dívidas.</span>
+      <span class="faixa-ver">Ver linhas para empresas</span>
+    </button>
+    <button class="faixa" data-perfil="rural">
+      <img src="img/fco-rural.jpg" alt="" loading="lazy">
+      <span class="faixa-nome">Produtores rurais</span>
+      <span class="faixa-txt">Custeio, investimento na propriedade, energia solar e regularização ambiental.</span>
+      <span class="faixa-ver">Ver linhas rurais</span>
+    </button>
+    <button class="faixa" data-perfil="imobiliario">
+      <img src="img/empreendimento.jpg" alt="" loading="lazy">
+      <span class="faixa-nome">Setor imobiliário</span>
+      <span class="faixa-txt">Crédito com imóvel em garantia e financiamento de obras e empreendimentos.</span>
+      <span class="faixa-ver">Ver linhas imobiliárias</span>
+    </button>
+  </div>
+</section>
+
+<!-- ===== AS TRÊS PERGUNTAS DO BANCO ===== -->
+<section class="perguntas" id="perguntas">
+  <div class="wrap perguntas-grade">
+    <div class="perguntas-fixo">
+      <p class="perguntas-intro">Antes de dizer sim, todo banco quer três respostas.</p>
+      <div class="num-gigante" aria-hidden="true"><span id="numGigante">1</span><small>/3</small></div>
+      <div class="perguntas-barra" aria-hidden="true"><span id="perguntasBarra"></span></div>
+    </div>
+    <div class="perguntas-lista">
+      <article class="pergunta" data-n="1">
+        <h3>Quem está por trás do projeto?</h3>
+        <p>O banco olha a trajetória, a regularidade cadastral e a experiência de quem vai tocar o negócio. Organizamos essa história com documentos e números, para que ela seja lida com confiança.</p>
+      </article>
+      <article class="pergunta" data-n="2">
+        <h3>Qual é a garantia da operação?</h3>
+        <p>Imóvel, máquinas, recebíveis ou aval: cada linha aceita garantias diferentes. Mostramos o que você já tem que serve e como apresentar isso da forma certa.</p>
+      </article>
+      <article class="pergunta" data-n="3">
+        <h3>Os números mostram que o projeto se paga?</h3>
+        <p>É aqui que a maioria trava. Fazemos a análise prévia de viabilidade e só levamos ao banco o projeto que tem chance real de aprovação.</p>
+      </article>
+      <p class="perguntas-fecho">Seu projeto é viável. Nós demonstramos isso para o banco.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAPA DE LINHAS ===== -->
+<section class="linhas" id="linhas">
+  <div class="wrap">
+    <div class="linhas-cab">
+      <div>
+        <h2 class="tit risco">Mapa de linhas de crédito</h2>
+        <p class="sub">As principais linhas com que trabalhamos. Toque em uma para entender para que ela serve e quem pode pedir.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar linhas por perfil">
+        <button class="filtro ativo" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button class="filtro" data-filtro="empresa" aria-pressed="false">Empresas</button>
+        <button class="filtro" data-filtro="rural" aria-pressed="false">Rural</button>
+        <button class="filtro" data-filtro="imobiliario" aria-pressed="false">Imobiliário</button>
+        <button class="filtro" data-filtro="ambiental" aria-pressed="false">Ambiental</button>
+      </div>
+    </div>
+    <ul class="mapa" id="mapa"></ul>
+    <p class="nota">Condições, taxas e prazos dependem de cada programa, do banco e da análise do seu perfil. Na conversa inicial dizemos com clareza o que se aplica ao seu caso.</p>
+  </div>
+  <div class="cursor-foto" id="cursorFoto" aria-hidden="true"><img alt=""></div>
+</section>
+
+<!-- ===== PRONTIDÃO ===== -->
+<section class="prontidao" id="prontidao">
+  <div class="wrap prontidao-grade">
+    <div class="prontidao-txt">
+      <h2 class="tit risco">Você está pronto para pedir crédito?</h2>
+      <p class="sub">Marque o que já está resolvido. O medidor mostra onde você está e o que falta para chegar ao banco com segurança.</p>
+      <ul class="checks" id="checks">
+        <li><label><input type="checkbox" value="20" data-falta="regularizar CPF/CNPJ e certidões"><span class="caixa"></span><span>CPF ou CNPJ regular, sem pendências cadastrais</span></label></li>
+        <li><label><input type="checkbox" value="20" data-falta="organizar a comprovação de renda ou faturamento"><span class="caixa"></span><span>Faturamento ou renda que eu consigo comprovar</span></label></li>
+        <li><label><input type="checkbox" value="20" data-falta="definir o objetivo e o orçamento do projeto"><span class="caixa"></span><span>Sei exatamente para que vou usar o recurso e quanto custa</span></label></li>
+        <li><label><input type="checkbox" value="15" data-falta="mapear uma garantia aceita pela linha"><span class="caixa"></span><span>Tenho uma garantia possível (imóvel, máquinas, recebíveis)</span></label></li>
+        <li><label><input type="checkbox" value="15" data-falta="verificar o licenciamento ambiental da atividade"><span class="caixa"></span><span>Minha atividade tem licença ambiental, ou não precisa</span></label></li>
+        <li><label><input type="checkbox" value="10" data-falta="separar a documentação da empresa e dos sócios"><span class="caixa"></span><span>Documentos da empresa e dos sócios estão organizados</span></label></li>
+      </ul>
+    </div>
+    <div class="medidor" aria-live="polite">
+      <div class="medidor-num"><span id="medNum">0</span><small>%</small></div>
+      <div class="regua" aria-hidden="true">
+        <div class="regua-marcas"></div>
+        <div class="regua-fill" id="medFill"></div>
+        <div class="regua-agulha" id="medAgulha"></div>
+      </div>
+      <div class="regua-legenda" aria-hidden="true"><span>Ideia</span><span>Projeto</span><span>Pronto para o banco</span></div>
+      <p class="medidor-veredito" id="medVer">Comece marcando o que você já tem. Ninguém começa do zero absoluto.</p>
+      <button class="btn btn-ocre btn-g" data-abrir-form>Quero ajuda com o que falta</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESSO: rolagem horizontal ===== -->
+<section class="processo" id="processo">
+  <div class="processo-pin">
+    <div class="processo-cab wrap">
+      <h2 class="tit">Do papel ao recurso, em cinco etapas</h2>
+      <p class="sub">Você não fica no meio do caminho. Cuidamos de cada etapa, da primeira conversa até a liberação.</p>
+    </div>
+    <div class="trilho-janela">
+      <div class="trilho" id="trilho">
+        <div class="trilho-linha" aria-hidden="true"><span id="trilhoFill"></span></div>
+        <article class="etapa"><span class="etapa-n">1</span><h3>Você conta sua necessidade</h3><p>Uma conversa franca sobre o negócio, o objetivo do recurso e o momento da empresa ou da propriedade.</p></article>
+        <article class="etapa"><span class="etapa-n">2</span><h3>Analisamos a viabilidade</h3><p>Checamos se o projeto tem chance real de aprovação antes de qualquer pedido ao banco. Sem letra miúda: custos, prazos e condições ficam claros desde o início.</p></article>
+        <article class="etapa"><span class="etapa-n">3</span><h3>Preparamos a documentação</h3><p>Carta Consulta, projeto, demonstrativos e, quando precisa, o licenciamento ambiental. Tudo junto, tudo desde o começo.</p></article>
+        <article class="etapa"><span class="etapa-n">4</span><h3>Levamos direto ao banco</h3><p>Mais de dez anos de relacionamento com gerentes e agentes financeiros encurtam o caminho do seu processo.</p></article>
+        <article class="etapa"><span class="etapa-n">5</span><h3>Acompanhamos até a liberação</h3><p>Visitas técnicas, exigências e ajustes: seguimos com você até o recurso estar disponível.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CRÉDITO + AMBIENTAL ===== -->
+<section class="ambiental" id="ambiental">
+  <div class="ambiental-bg" aria-hidden="true"><img src="img/solar-campo.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="ambiental-txt">
+      <h2 class="tit">Crédito e licença ambiental andam juntos</h2>
+      <p class="sub">Muita gente descobre tarde que a licença ambiental é exigência para liberar o recurso. Na Barros Brasil, os dois processos correm em paralelo, desde o primeiro dia.</p>
+    </div>
+    <div class="convergem" id="convergem">
+      <svg class="conv-svg" viewBox="0 0 1000 300" aria-hidden="true">
+        <path class="conv-base" d="M0 70 H430 C590 70 610 150 760 150 H1000"/>
+        <path class="conv-base" d="M0 230 H430 C590 230 610 150 760 150"/>
+        <path class="conv-a" d="M0 70 H430 C590 70 610 150 760 150 H1000"/>
+        <path class="conv-b" d="M0 230 H430 C590 230 610 150 760 150"/>
+        <circle class="conv-no" cx="760" cy="150" r="9"/>
+      </svg>
+      <div class="conv-trilhos">
+        <div class="conv-t conv-t1">
+          <p class="conv-nome">Trilho do crédito</p>
+          <ul><li>Viabilidade</li><li>Documentação bancária</li><li>Visita do agente financeiro</li></ul>
+        </div>
+        <div class="conv-t conv-t2">
+          <p class="conv-nome">Trilho ambiental</p>
+          <ul><li>Diagnóstico da atividade</li><li>Pedido de licença</li><li>Condicionantes atendidas</li></ul>
+        </div>
+        <div class="conv-fim"><span>Recurso liberado</span></div>
+      </div>
+    </div>
+    <blockquote class="relato">
+      <p>O Banco do Brasil nos acompanhou em uma visita ao cliente: agente financeiro em campo, validando estrutura, capacidade real e patrimônio. Crédito exige confiança de verdade.</p>
+      <cite>Relato da equipe Barros Brasil sobre um projeto de energia fotovoltaica</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ===== TRADUTOR DE FINANCÊS ===== -->
+<section class="tradutor" id="tradutor">
+  <div class="wrap">
+    <h2 class="tit risco">Tradutor de financês</h2>
+    <p class="sub">Financiamento parece feito para confundir. Nosso trabalho é o contrário. Toque em um termo e veja o que ele quer dizer de verdade.</p>
+    <div class="trad-grade">
+      <div class="termos" role="tablist" aria-label="Termos">
+        <button role="tab" class="termo ativo" data-t="0" aria-selected="true">Carta Consulta</button>
+        <button role="tab" class="termo" data-t="1" aria-selected="false">Capacidade de pagamento</button>
+        <button role="tab" class="termo" data-t="2" aria-selected="false">Garantia real</button>
+        <button role="tab" class="termo" data-t="3" aria-selected="false">Carência</button>
+        <button role="tab" class="termo" data-t="4" aria-selected="false">Fundo constitucional</button>
+        <button role="tab" class="termo" data-t="5" aria-selected="false">Condicionante ambiental</button>
+      </div>
+      <div class="trad-painel" role="tabpanel" aria-live="polite">
+        <p class="trad-rot">Como o banco escreve</p>
+        <p class="trad-banco" id="tradBanco"></p>
+        <p class="trad-rot trad-rot-bb">Como a gente explica</p>
+        <p class="trad-claro" id="tradClaro"></p>
+      </div>
+    </div>
+    <ul class="pilares">
+      <li><h3>Análise prévia de viabilidade</h3><p>Checamos as chances de aprovação antes de ir ao banco.</p></li>
+      <li><h3>Comunicação transparente</h3><p>Custos, prazos e condições claros desde o início.</p></li>
+      <li><h3>Linguagem compreensível</h3><p>Traduzimos o financês para o português de todo dia.</p></li>
+      <li><h3>Relacionamento com os bancos</h3><p>Contato direto com gerentes agiliza seu processo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== DÚVIDAS DO DIRECT ===== -->
+<section class="duvidas" id="duvidas">
+  <div class="wrap">
+    <h2 class="tit risco">Dúvidas que chegam no nosso direct</h2>
+    <p class="sub">Perguntas reais de quem nos acompanha. Toque para ver a resposta.</p>
+    <div class="stickers" id="stickers">
+      <button class="sticker" aria-expanded="false">
+        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+        <span class="st-q">Tenho um imóvel avaliado em 1 milhão. Quanto consigo pegar com ele?</span>
+        <span class="st-r">A lógica do crédito não começa pelo valor do imóvel. Antes, o banco analisa o objetivo do recurso, o orçamento do projeto e a sua capacidade de pagamento. O imóvel entra como garantia, não como ponto de partida.</span>
+      </button>
+      <button class="sticker" aria-expanded="false">
+        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+        <span class="st-q">Posso usar o FCO para comprar o imóvel de que preciso para ampliar minha clínica?</span>
+        <span class="st-r">Não. O FCO não financia a compra de imóveis. Ele financia a estruturação do negócio naquele imóvel: investimentos no projeto, obras ligadas à atividade, máquinas e equipamentos.</span>
+      </button>
+      <button class="sticker" aria-expanded="false">
+        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+        <span class="st-q">Quero montar uma padaria. Consigo dinheiro sem histórico no banco?</span>
+        <span class="st-r">Depende mais do projeto do que do seu passado bancário. Mesmo sem histórico, dá para analisar a viabilidade e estruturar um pedido consistente.</span>
+      </button>
+      <button class="sticker" aria-expanded="false">
+        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+        <span class="st-q">O que é a Carta Consulta e por que ela importa tanto?</span>
+        <span class="st-r">É a etapa que vem antes do crédito. Esse documento decide se o seu projeto sai do papel ou trava logo na largada. Por isso a montamos com o mesmo cuidado do pedido final.</span>
+      </button>
+      <form class="sticker sticker-aberto" id="perguntaForm">
+        <span class="st-cab">Projetos para financiamento geram dúvidas. Qual a sua?</span>
+        <label class="sr" for="perguntaTxt">Escreva sua pergunta</label>
+        <textarea id="perguntaTxt" rows="3" placeholder="Escreva sua pergunta aqui" required></textarea>
+        <button class="btn btn-mata" type="submit">Enviar minha pergunta</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUEM SOMOS ===== -->
+<section class="sobre" id="sobre">
+  <div class="wrap sobre-grade">
+    <figure class="sobre-foto">
+      <img src="img/assinatura.jpg" alt="Mãos assinando um documento de financiamento" loading="lazy">
+      <svg class="sobre-bb" aria-hidden="true"><use href="#bb"/></svg>
+    </figure>
+    <div class="sobre-txt">
+      <h2 class="tit">Uma década entre quem produz e quem financia</h2>
+      <p>Há mais de dez anos a Barros Brasil conecta empresários, produtores rurais e famílias às melhores linhas de financiamento, e cuida também dos processos ambientais que muitas vezes travam a liberação.</p>
+      <p>Agora a marca começa uma nova fase, com a mesma convicção: crescer não precisa ser sinônimo de enfrentar pilhas de burocracia. Sob a direção de Flavia Barros, nossa equipe simplifica cada etapa para que você tenha acesso ao crédito certo, com segurança, rapidez e clareza.</p>
+      <dl class="numeros">
+        <div><dt><span data-conta="10">0</span>+</dt><dd>anos de relacionamento com bancos</dd></div>
+        <div><dt><span data-conta="4">0</span></dt><dd>frentes: empresarial, rural, imobiliária e ambiental</dd></div>
+        <div><dt><span data-conta="5">0</span></dt><dd>etapas acompanhadas até a liberação</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAMADA FINAL ===== -->
+<section class="final">
+  <img class="final-bg" src="img/trigo.jpg" alt="" loading="lazy">
+  <div class="wrap final-in">
+    <svg class="final-bb" aria-hidden="true"><use href="#bb"/></svg>
+    <h2>Seu projeto pode sair do papel.</h2>
+    <p>Responda cinco perguntas, monte sua Carta Consulta e fale com um especialista no WhatsApp.</p>
+    <button class="btn btn-ocre btn-g" data-abrir-form>Começar agora</button>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <div class="rodape-marca">
+      <svg class="marca-bb"><use href="#bb"/></svg>
+      <p><strong>Barros Brasil</strong><br>Consultoria em financiamento empresarial, rural, imobiliário e licenciamento ambiental.</p>
+    </div>
+    <nav class="rodape-nav" aria-label="Rodapé">
+      <a href="#sobre">Quem somos</a><a href="#linhas">Crédito</a><a href="#ambiental">Ambiental</a><a href="#duvidas">Dúvidas</a><button data-abrir-form>Contato</button>
+    </nav>
+    <a class="rodape-ig" href="https://www.instagram.com/barrosbrasil/" target="_blank" rel="noopener">@barrosbrasil no Instagram</a>
+  </div>
+  <p class="rodape-leg wrap">© <span id="ano"></span> Barros Brasil. Proposta de site desenvolvida pela Concept Agência.</p>
+</footer>
+
+<!-- Botão flutuante -->
+<button class="zap-flutua" data-abrir-form aria-label="Falar no WhatsApp">
+  <svg><use href="#zap"/></svg><span>Fale conosco</span>
+</button>
+
+<!-- ===== FORMULÁRIO: CARTA CONSULTA ===== -->
+<div class="cc" id="cc" role="dialog" aria-modal="true" aria-labelledby="ccTitulo" hidden>
+  <div class="cc-fundo" data-fechar></div>
+  <div class="cc-caixa">
+    <button class="cc-fechar" data-fechar aria-label="Fechar formulário"><span></span><span></span></button>
+
+    <div class="cc-perguntas">
+      <p class="cc-topo" id="ccTitulo">Sua Carta Consulta</p>
+      <div class="cc-prog" aria-hidden="true"><span id="ccProg"></span></div>
+      <p class="cc-passo-txt" id="ccPassoTxt">Pergunta 1 de 5</p>
+      <button type="button" class="cc-ver-doc" id="ccVerDoc">Ver minha Carta Consulta</button>
+
+      <form id="ccForm" novalidate>
+        <!-- 1 -->
+        <fieldset class="cc-passo ativo" data-passo="1">
+          <legend>Quem está pedindo o crédito?</legend>
+          <div class="opcoes opcoes-perfil">
+            <label class="op"><input type="radio" name="perfil" value="Empresa"><span class="op-ic"><svg viewBox="0 0 48 48"><path d="M6 42V18l12 8V18l12 8V10h12v32z"/><path d="M14 34h4M24 34h4M34 34h4"/></svg></span><span class="op-t">Tenho uma empresa</span></label>
+            <label class="op"><input type="radio" name="perfil" value="Produtor rural"><span class="op-ic"><svg viewBox="0 0 48 48"><path d="M4 40h40"/><path d="M24 40V14"/><path d="M24 22c-8 0-12-6-12-12 8 0 12 6 12 12zM24 28c8 0 12-6 12-12-8 0-12 6-12 12z"/></svg></span><span class="op-t">Sou produtor rural</span></label>
+            <label class="op"><input type="radio" name="perfil" value="Setor imobiliário"><span class="op-ic"><svg viewBox="0 0 48 48"><path d="M8 42V8h20v34M28 18h12v24M4 42h40"/><path d="M14 14h8M14 22h8M14 30h8M32 26h4M32 34h4"/></svg></span><span class="op-t">Atuo no setor imobiliário</span></label>
+            <label class="op"><input type="radio" name="perfil" value="Pessoa física com projeto"><span class="op-ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 42c0-9 7-15 16-15s16 6 16 15"/></svg></span><span class="op-t">Ainda não tenho empresa</span></label>
+          </div>
+        </fieldset>
+        <!-- 2 -->
+        <fieldset class="cc-passo" data-passo="2">
+          <legend>Para que você precisa do recurso?</legend>
+          <p class="cc-dica">Pode marcar mais de um.</p>
+          <div class="opcoes opcoes-chip" id="opObjetivo"></div>
+        </fieldset>
+        <!-- 3 -->
+        <fieldset class="cc-passo" data-passo="3">
+          <legend>Quanto, mais ou menos, o projeto precisa?</legend>
+          <div class="valor">
+            <output class="valor-out" id="valorOut" for="valor">R$ 100 mil a R$ 300 mil</output>
+            <div class="valor-pilha" id="valorPilha" aria-hidden="true"></div>
+            <input type="range" id="valor" name="valor" min="0" max="5" step="1" value="1" aria-label="Faixa de valor do projeto">
+            <div class="valor-escala" aria-hidden="true"><span>Menor</span><span>Maior</span></div>
+          </div>
+        </fieldset>
+        <!-- 4 -->
+        <fieldset class="cc-passo" data-passo="4">
+          <legend>Garantia e prazo</legend>
+          <p class="cc-sub">Que garantia você poderia oferecer?</p>
+          <div class="opcoes opcoes-chip">
+            <label class="chip"><input type="radio" name="garantia" value="Imóvel"><span>Imóvel</span></label>
+            <label class="chip"><input type="radio" name="garantia" value="Máquinas ou veículos"><span>Máquinas ou veículos</span></label>
+            <label class="chip"><input type="radio" name="garantia" value="Recebíveis ou aval"><span>Recebíveis ou aval</span></label>
+            <label class="chip"><input type="radio" name="garantia" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+          <p class="cc-sub">Quando você precisa do recurso?</p>
+          <div class="opcoes opcoes-chip">
+            <label class="chip"><input type="radio" name="prazo" value="O quanto antes"><span>O quanto antes</span></label>
+            <label class="chip"><input type="radio" name="prazo" value="Nos próximos 3 meses"><span>Nos próximos 3 meses</span></label>
+            <label class="chip"><input type="radio" name="prazo" value="Estou planejando"><span>Estou planejando</span></label>
+          </div>
+        </fieldset>
+        <!-- 5 -->
+        <fieldset class="cc-passo" data-passo="5">
+          <legend>Para quem enviamos a resposta?</legend>
+          <div class="campos">
+            <label class="campo"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" required></label>
+            <label class="campo"><span>WhatsApp com DDD</span><input type="tel" name="whats" autocomplete="tel" inputmode="numeric" placeholder="(00) 00000-0000" required></label>
+            <label class="campo"><span>Cidade e estado</span><input type="text" name="cidade" autocomplete="address-level2" placeholder="Ex.: Goiânia, GO" required></label>
+            <label class="campo"><span>Empresa ou propriedade (opcional)</span><input type="text" name="empresa" autocomplete="organization"></label>
+          </div>
+        </fieldset>
+
+        <p class="cc-erro" id="ccErro" role="alert"></p>
+        <div class="cc-nav">
+          <button type="button" class="btn btn-linha-claro" id="ccVoltar">Voltar</button>
+          <button type="button" class="btn btn-ocre" id="ccAvancar">Continuar</button>
+          <button type="submit" class="btn btn-ocre" id="ccEnviar" hidden>Assinar e enviar pelo WhatsApp</button>
+        </div>
+      </form>
+
+      <!-- Sucesso -->
+      <div class="cc-ok" id="ccOk" hidden>
+        <svg class="ok-check" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ok-c" cx="60" cy="60" r="52"/>
+          <path class="ok-v" d="M36 62l16 16 34-36"/>
+        </svg>
+        <h3>Carta Consulta enviada</h3>
+        <p>Abrimos o WhatsApp com o seu resumo pronto. Um especialista da Barros Brasil continua a conversa por lá.</p>
+        <div class="cc-ok-acoes">
+          <button class="btn btn-ocre btn-g" id="okZap"><svg class="ico"><use href="#zap"/></svg> Abrir o WhatsApp novamente</button>
+          <button class="btn btn-linha-claro btn-g" id="okRefazer">Refazer o formulário</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- O documento vai se escrevendo -->
+    <div class="cc-doc" aria-hidden="true">
+      <div class="doc" id="doc">
+        <div class="doc-cab">
+          <svg class="doc-bb"><use href="#bb"/></svg>
+          <div><p class="doc-t">Carta Consulta</p><p class="doc-n">Rascunho nº <span id="docNum">0000</span></p></div>
+        </div>
+        <dl class="doc-linhas">
+          <div><dt>Solicitante</dt><dd data-doc="perfil"></dd></div>
+          <div><dt>Objetivo do recurso</dt><dd data-doc="objetivo"></dd></div>
+          <div><dt>Valor estimado</dt><dd data-doc="valor"></dd></div>
+          <div><dt>Garantia</dt><dd data-doc="garantia"></dd></div>
+          <div><dt>Prazo</dt><dd data-doc="prazo"></dd></div>
+          <div><dt>Linha de interesse</dt><dd data-doc="linha"></dd></div>
+          <div><dt>Local</dt><dd data-doc="cidade"></dd></div>
+        </dl>
+        <div class="doc-ass">
+          <p class="doc-assinatura" id="docAss"></p>
+          <p class="doc-ass-l">Assinatura</p>
+        </div>
+        <div class="carimbo" id="carimbo"><span>Pronto para análise</span><small>Barros Brasil</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
