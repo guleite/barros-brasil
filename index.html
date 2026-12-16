@@ -233,29 +233,52 @@
       <p class="sub">Muita gente descobre tarde que a licença ambiental é exigência para liberar o recurso. Na Barros Brasil, os dois processos correm em paralelo, desde o primeiro dia.</p>
     </div>
     <div class="convergem" id="convergem">
-      <svg class="conv-svg" viewBox="0 0 1000 300" aria-hidden="true">
-        <path class="conv-base" d="M0 70 H430 C590 70 610 150 760 150 H1000"/>
-        <path class="conv-base" d="M0 230 H430 C590 230 610 150 760 150"/>
-        <path class="conv-a" d="M0 70 H430 C590 70 610 150 760 150 H1000"/>
-        <path class="conv-b" d="M0 230 H430 C590 230 610 150 760 150"/>
-        <circle class="conv-no" cx="760" cy="150" r="9"/>
-      </svg>
-      <div class="conv-trilhos">
-        <div class="conv-t conv-t1">
-          <p class="conv-nome">Trilho do crédito</p>
-          <ul><li>Viabilidade</li><li>Documentação bancária</li><li>Visita do agente financeiro</li></ul>
+      <div class="conv-leg">
+        <span class="cleg cleg-a">Trilho do crédito</span>
+        <span class="cleg cleg-b">Trilho ambiental</span>
+        <span class="cleg-nota">Os dois começam no primeiro dia</span>
+      </div>
+      <div class="conv-mapa">
+        <svg class="conv-svg" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+          <path class="conv-par" d="M110 250 V390"/>
+          <path class="conv-par" d="M330 250 V390"/>
+          <path class="conv-par" d="M550 250 V390"/>
+          <path class="conv-base" d="M0 250 H580 C660 250 660 320 740 320 H1000"/>
+          <path class="conv-base" d="M0 390 H580 C660 390 660 320 740 320"/>
+          <path class="conv-a" d="M0 250 H580 C660 250 660 320 740 320 H1000"/>
+          <path class="conv-b" d="M0 390 H580 C660 390 660 320 740 320"/>
+        </svg>
+        <span class="conv-juntos" aria-hidden="true">lado a lado</span>
+        <ol class="conv-linha conv-l1" data-nome="Trilho do crédito">
+          <li class="conv-est" style="--x:11%" data-x="110"><div class="conv-card"><span class="conv-n">01</span><h3>Viabilidade</h3><p>Conferimos se o projeto se paga e qual linha de crédito encaixa.</p></div><span class="conv-pt"></span></li>
+          <li class="conv-est" style="--x:33%" data-x="330"><div class="conv-card"><span class="conv-n">02</span><h3>Documentação bancária</h3><p>Carta Consulta, projeto e demonstrativos montados para o banco.</p></div><span class="conv-pt"></span></li>
+          <li class="conv-est" style="--x:55%" data-x="550"><div class="conv-card"><span class="conv-n">03</span><h3>Visita do agente financeiro</h3><p>Acompanhamos o banco em campo para validar a estrutura.</p></div><span class="conv-pt"></span></li>
+        </ol>
+        <ol class="conv-linha conv-l2" data-nome="Trilho ambiental">
+          <li class="conv-est" style="--x:11%" data-x="110"><span class="conv-pt"></span><div class="conv-card"><span class="conv-n">01</span><h3>Diagnóstico da atividade</h3><p>Vemos se a atividade precisa de licença e de qual tipo.</p></div></li>
+          <li class="conv-est" style="--x:33%" data-x="330"><span class="conv-pt"></span><div class="conv-card"><span class="conv-n">02</span><h3>Pedido de licença</h3><p>Protocolo no órgão ambiental com os estudos que ele exige.</p></div></li>
+          <li class="conv-est" style="--x:55%" data-x="550"><span class="conv-pt"></span><div class="conv-card"><span class="conv-n">03</span><h3>Condicionantes atendidas</h3><p>As exigências da licença cumpridas antes da liberação.</p></div></li>
+        </ol>
+        <span class="conv-no" aria-hidden="true"></span>
+        <div class="conv-fim">
+          <span class="conv-fim-rot">Ponto de chegada</span>
+          <strong>Recurso liberado</strong>
+          <p>O banco recebe projeto e licença juntos. Nada trava na reta final.</p>
         </div>
-        <div class="conv-t conv-t2">
-          <p class="conv-nome">Trilho ambiental</p>
-          <ul><li>Diagnóstico da atividade</li><li>Pedido de licença</li><li>Condicionantes atendidas</li></ul>
-        </div>
-        <div class="conv-fim"><span>Recurso liberado</span></div>
       </div>
     </div>
-    <blockquote class="relato">
-      <p>O Banco do Brasil nos acompanhou em uma visita ao cliente: agente financeiro em campo, validando estrutura, capacidade real e patrimônio. Crédito exige confiança de verdade.</p>
-      <cite>Relato da equipe Barros Brasil sobre um projeto de energia fotovoltaica</cite>
-    </blockquote>
+    <div class="ambiental-pe">
+      <blockquote class="relato">
+        <p>O Banco do Brasil nos acompanhou em uma visita ao cliente: agente financeiro em campo, validando estrutura, capacidade real e patrimônio. Crédito exige confiança de verdade.</p>
+        <cite>Relato da equipe Barros Brasil sobre um projeto de energia fotovoltaica</cite>
+      </blockquote>
+      <div class="contraste">
+        <p class="ct-rot">Quando a licença fica para depois</p>
+        <ol class="ct-seq"><li>Crédito aprovado</li><li>Banco pede a licença</li><li class="ct-trava">Recurso parado</li></ol>
+        <p class="ct-rot ct-rot-ok">Com a Barros Brasil</p>
+        <ol class="ct-seq ct-ok"><li>Crédito e licença prontos</li><li class="ct-libera">Recurso liberado</li></ol>
+      </div>
+    </div>
   </div>
 </section>
 

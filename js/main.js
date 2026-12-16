@@ -370,11 +370,16 @@ new IntersectionObserver(([e], o) => {
   const box = $('#convergem'), a = $('.conv-a'), b = $('.conv-b'), bg = $('.ambiental-bg img'), sec = $('#ambiental');
   const la = a.getTotalLength(), lb = b.getTotalLength();
   a.style.strokeDasharray = la; b.style.strokeDasharray = lb;
+  const est1 = [...box.querySelectorAll('.conv-l1 .conv-est')], est2 = [...box.querySelectorAll('.conv-l2 .conv-est')];
   const roda = () => {
     const r = box.getBoundingClientRect();
-    const p = reduz ? 1 : clamp((innerHeight * .85 - r.top) / (innerHeight * .6));
+    const p = reduz ? 1 : clamp((innerHeight * .8 - r.top) / (innerHeight * .75));
+    const pb = clamp(p * 1.1);
     a.style.strokeDashoffset = la * (1 - p);
-    b.style.strokeDashoffset = lb * (1 - clamp(p * 1.1));
+    b.style.strokeDashoffset = lb * (1 - pb);
+    est1.forEach(e => e.classList.toggle('on', p * la >= +e.dataset.x));
+    est2.forEach(e => e.classList.toggle('on', pb * lb >= +e.dataset.x));
+    box.classList.toggle('vivo', p > .05);
     box.classList.toggle('junto', p > .92);
     const rs = sec.getBoundingClientRect();
     if (!reduz) bg.style.transform = `translate3d(0,${(rs.top * -.12).toFixed(1)}px,0)`;
